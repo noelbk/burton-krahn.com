@@ -1,12 +1,16 @@
 ---
 title: "Projects and Resume"
 date: "2017-03-10"
-modified: "2026-10-14"
+modified: "2026-10-16"
 ---
 
 ## Noel Burton-Krahn — code samples
 
 I’m a scientific software engineer and consultant working in C++ and Python, with experience in biomedical signal processing, scientific instruments, and distributed systems. Here are some samples of my own code from favourite past projects.
+
+[noel@burton-krahn.com](mailto:noel@burton-krahn.com), [+1-250-888-0864](tel:+12508880864), [+31 6 8782 0260](tel:+31687820260)  
+linkedin: [noel-burton-krahn](https://www.linkedin.com/in/noel-burton-krahn/), github: [noelbk](https://github.com/noelbk)  
+Remote - Canada, EU
 
 - [Resume PDF](static/NoelBurtonKrahnResume.pdf)
 - [GitHub](https://github.com/noelbk)
