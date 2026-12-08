@@ -134,7 +134,7 @@ github: publish
 	git push -f git@github.com:noelbk/noelbk.github.io.git $(GITHUB_PAGES_BRANCH):master
 
 # New local preview flow (Quartz)
-.PHONY: build preview sync-vault quartz-publish preview-stop quartz-update
+.PHONY: build preview sync-vault quartz-publish preview-stop quartz-update check-pushed
 
 PREVIEW_HOST?=127.0.0.1
 PREVIEW_PORT?=4321
@@ -171,8 +171,23 @@ preview: preview-stop sync-vault
 	trap 'kill "$$watcher_pid" 2>/dev/null || true; rm -f "$(VAULT_WATCH_PID_FILE)"' EXIT INT TERM; \
 	cd "$(QUARTZ_DIR)" && npx quartz build -d ../site-content --serve --port $(PREVIEW_PORT)
 
-quartz-publish: build
+# Publish only what is committed and pushed: the live site must always match GitHub.
+quartz-publish: check-pushed
+	$(MAKE) build
 	cd $(QUARTZ_DIR) && npx gh-pages -d public -b gh-pages --nojekyll --cname $(SITE_DOMAIN)
+
+check-pushed:
+	@set -e; cd "$(BASEDIR)"; \
+	if [ -n "$$(git status --porcelain)" ]; then \
+	  git status --short; \
+	  echo "publish: commit (or stash) the changes above and push first"; exit 1; \
+	fi; \
+	branch="$$(git rev-parse --abbrev-ref HEAD)"; \
+	git fetch -q origin "$$branch"; \
+	if [ "$$(git rev-parse HEAD)" != "$$(git rev-parse "origin/$$branch")" ]; then \
+	  git status -sb | head -1; \
+	  echo "publish: $$branch differs from origin/$$branch; push (or pull) first"; exit 1; \
+	fi
 
 # Update vendored Quartz from upstream v4.
 # Replaces ./quartz entirely, then reapplies local tweaks (CNAME + deps).
