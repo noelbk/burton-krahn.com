@@ -92,7 +92,7 @@ with their own local storage.  They must choose:
   can't stall another's.
 - **Workload.** Two clients per node run point reads and single-row updates on a 1,000-row
   table, each talking to its own node. Each client waits for an answer before sending the next
-  query. The latency figure shows 5–90% writes and the others 10%; [tables.md](20261206-replicated-sqlite-tables) has
+  query. The latency figure shows 5–90% writes and the others 10%; [tables.md](https://github.com/noelbk/sqlite_bkrepl/blob/main/article/tables.md) has
   0–100%.
 - **Medians per client.** A client next to the leader gets answers faster and so sends many more
   queries; pooling every sample would let those few clients set the median. Each client counts
