@@ -11,6 +11,7 @@ Start here:
 - [Projects and Resume](resume)
 
 Recent posts:
+- [Comparing Replicated SQLite](20261206-replicated-sqlite) — sqlite_bkrepl vs rqlite, dqlite, LiteFS, libSQL, Bedrock, etcd and PostgreSQL
 - [PQRST: Detecting P, QRS, and T Waves in an ECG](20260615-ecg-pqrst)
 - [Calculating π](calculating-pi) — TikZ diagram of Archimedes method of exhaustion
 - [Great Circle](great-circle) — three.js interactive sphere
