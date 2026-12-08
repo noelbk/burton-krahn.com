@@ -50,7 +50,8 @@ This was a multi-camera digital video recording and playback system. The code cr
 
 My Master's project was to replicate Linux process trees between servers, so one server could seamlessly take over from another without losing data or breaking network connections.
 
-- [LISA'02 paper](lisa02.pdf)
+- [LISA'02 paper](static/failover/lisa02.pdf)
+- [Source code on GitHub](https://github.com/noelbk/hotswap)
 
 ### Page Flipping (Java, OpenGL)
 

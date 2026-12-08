@@ -15,9 +15,10 @@ separate machines, synchronized closely enough that one could take
 over immediately if the other failed, without dropping TCP connections
 or losing any application state.
 
-## Publications
+## Publications and source code
 
-- [LISA'02 paper](lisa02.pdf)
+- [LISA'02 paper](static/failover/lisa02.pdf)
+- [Source code on GitHub](https://github.com/noelbk/hotswap)
 - [Presentation Slides](static/failover/csc554.pdf)
 - [Master's thesis](static/failover/thesis-20020226.pdf)
 
